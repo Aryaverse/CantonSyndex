@@ -171,9 +171,9 @@ deploy: build-daml
 status:
 	@printf "$(BLUE)==> Canton Node Health$(NC)\n"
 	@printf "  %-32s " "Synchronizer (9019):";   curl -sf http://localhost:9019/health > /dev/null 2>&1 && printf "$(GREEN)UP$(NC)\n" || printf "$(RED)DOWN$(NC)\n"
-	@printf "  %-32s " "Goldman Sachs Node (10012):"; curl -sf http://localhost:10012/health > /dev/null 2>&1 && printf "$(GREEN)UP$(NC)\n" || printf "$(RED)DOWN$(NC)\n"
-	@printf "  %-32s " "JPMorgan Chase Node (10022):"; curl -sf http://localhost:10022/health > /dev/null 2>&1 && printf "$(GREEN)UP$(NC)\n" || printf "$(RED)DOWN$(NC)\n"
-	@printf "  %-32s " "Deutsche Bank Node (10032):";  curl -sf http://localhost:10032/health > /dev/null 2>&1 && printf "$(GREEN)UP$(NC)\n" || printf "$(RED)DOWN$(NC)\n"
+	@printf "  %-32s " "Agent Bank Node (10012):"; curl -sf http://localhost:10012/health > /dev/null 2>&1 && printf "$(GREEN)UP$(NC)\n" || printf "$(RED)DOWN$(NC)\n"
+	@printf "  %-32s " "Bank A Node (10022):";     curl -sf http://localhost:10022/health > /dev/null 2>&1 && printf "$(GREEN)UP$(NC)\n" || printf "$(RED)DOWN$(NC)\n"
+	@printf "  %-32s " "Bank B Node (10032):";     curl -sf http://localhost:10032/health > /dev/null 2>&1 && printf "$(GREEN)UP$(NC)\n" || printf "$(RED)DOWN$(NC)\n"
 
 .PHONY: logs
 logs:
@@ -187,12 +187,12 @@ logs-sync:
 logs-agent:
 	docker-compose -f $(COMPOSE_FILE) logs -f --tail=100 canton-agent
 
-.PHONY: logs-jpmc
-logs-jpmc:
+.PHONY: logs-banka
+logs-banka:
 	docker-compose -f $(COMPOSE_FILE) logs -f --tail=100 canton-banka
 
-.PHONY: logs-db
-logs-db:
+.PHONY: logs-bankb
+logs-bankb:
 	docker-compose -f $(COMPOSE_FILE) logs -f --tail=100 canton-bankb
 
 # =============================================================================

@@ -15,7 +15,7 @@
 | DAML Script Tests (12 Test Suites) | 100% | 🟢 All Passing |
 | TypeScript Ledger Bridge (15 Methods) | 100% | 🟢 Complete & Type-Safe |
 | Operations Dashboard (9 Tabs) | 100% | 🟢 White & Blue Theme (Commit 36) |
-| Real Institutional Entities (US/EU) | 100% | 🟢 Goldman, JPM, DB, Amazon, Fed |
+| Fictional Institutional Entities (US/EU) | 100% | 🟢 Agent Bank, Bank A, Bank B, Borrower Corp, Central Bank |
 | On-Chain Cryptographic Proof Engine | 100% | 🟢 Implemented & Verified (Commit 37) |
 | JWT Authentication (Per-Party Login) | 100% | 🟢 Implemented (Commit 32) |
 | Real-Time ACS Streaming | 100% | 🟢 Implemented (Commit 33) |
@@ -76,9 +76,9 @@
 - **Commit 34 (bundled in 33):** `feat(errors)` — DAML error translator & error modal
 - **Commit 35 (`f025c8a`):** `feat(ws)` — WebSocket notification hub at `/ws/notifications`
 
-### 🎨 Phase 7: UI Theme & Real Market Entities
-- **Commit 36 (`d827757`):** `feat(ui)` — White & blue enterprise financial theme and real US/EU institutional entities:
-  - Goldman Sachs, JPMorgan Chase, Deutsche Bank, Amazon Capital, Federal Reserve
+### 🎨 Phase 7: UI Theme & Market Entities
+- **Commit 36 (`d827757`):** `feat(ui)` — White & blue enterprise financial theme and US/EU institutional entities (since renamed to fictional ones):
+  - Agent Bank, Bank A, Bank B, Borrower Corp, Central Bank
 
 ### 🛡️ Phase 8: On-Chain Cryptographic Proofs & Polish
 - **Commit 37 (`878db05`):** `feat(proof)` — Canton on-chain cryptographic proof inspector with live SHA-256 recalculator

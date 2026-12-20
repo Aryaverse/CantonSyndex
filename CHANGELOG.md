@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [Unreleased]
+
+### Changed
+- Replaced the real institution names used as demo participants with fictional ones: Agent Bank (`AG`), Borrower Corp (`BC`), Bank A (`BA`), Bank B (`BB`), Central Bank (`CB`) and Bank C (`BKC`).
+
+---
+
 ## [0.1.0] - 2026-09-01
 
 ### 🚀 Milestone Release — Production-Ready Client Deployment
@@ -39,13 +46,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 #### 🎨 Enterprise Operations Dashboard
 - **White & Royal Blue Theme:** Clean `#f0f4f9` canvas, `#ffffff` cards, royal blue `#0052cc` brand accents, slate borders, and crisp typography.
-- **Real-World Financial Institutions:**
-  - Lead Arranger / Facility Agent: **Goldman Sachs (`GS`)**
-  - Obligor / Syndicate Borrower: **Amazon Capital (`AC`)**
-  - Senior Tranche A Lender (US): **JPMorgan Chase (`JPM`)**
-  - Senior Tranche B Lender (EU): **Deutsche Bank (`DB`)**
-  - Supervisory Observer: **Federal Reserve (`FED`)**
-  - Syndicate Participant Option: **BNP Paribas (`BNP`)**
+- **Institutional Participants** (renamed to fictional names after this release):
+  - Lead Arranger / Facility Agent: **Agent Bank (`AG`)**
+  - Obligor / Syndicate Borrower: **Borrower Corp (`BC`)**
+  - Senior Tranche A Lender (US): **Bank A (`BA`)**
+  - Senior Tranche B Lender (EU): **Bank B (`BB`)**
+  - Supervisory Observer: **Central Bank (`CB`)**
+  - Syndicate Participant Option: **Bank C (`BKC`)**
 - **JWT Per-Party Login Overlay:** Dedicated session manager with multi-role authentication.
 - **Real-Time ACS Streaming:** Adaptive 8s/30s Active Contract Set synchronization.
 - **9 Core Operational Tabs:** Overview, Tranches, Drawdown, Interest Accrual, Commitment Fees, Covenants, Amendments, Settlement, and Regulatory Audit Log.

@@ -42,14 +42,14 @@ const state = {
     totalLimit:  100_000_000,
     drawnAmount:  20_000_000,
     isActive:    true,
-    borrower:    'Amazon Capital',
-    agent:       'Goldman Sachs',
-    regulator:   'Federal Reserve',
+    borrower:    'Borrower Corp',
+    agent:       'Agent Bank',
+    regulator:   'Central Bank',
   },
   tranches: [
     {
-      id:               'TRANCHE-JPMC-001',
-      lender:           'JPMorgan Chase',
+      id:               'TRANCHE-BA-001',
+      lender:           'Bank A',
       lenderKey:        'bankA',
       commitmentAmount: 60_000_000,
       drawnAmount:      12_000_000,
@@ -57,8 +57,8 @@ const state = {
       isActive:         true,
     },
     {
-      id:               'TRANCHE-DB-001',
-      lender:           'Deutsche Bank',
+      id:               'TRANCHE-BB-001',
+      lender:           'Bank B',
       lenderKey:        'bankB',
       commitmentAmount: 40_000_000,
       drawnAmount:       8_000_000,
@@ -68,9 +68,9 @@ const state = {
   ],
   interestContracts: [
     {
-      trancheId:          'INT-JPMC-Q3-2026',
+      trancheId:          'INT-BA-Q3-2026',
       lenderKey:          'bankA',
-      lender:             'JPMorgan Chase',
+      lender:             'Bank A',
       principalBalance:   12_000_000,
       baseRateBps:        530.0, // SOFR
       marginSpreadBps:    150.0,
@@ -82,9 +82,9 @@ const state = {
       isSettled:          false,
     },
     {
-      trancheId:          'INT-DB-Q3-2026',
+      trancheId:          'INT-BB-Q3-2026',
       lenderKey:          'bankB',
-      lender:             'Deutsche Bank',
+      lender:             'Bank B',
       principalBalance:    8_000_000,
       baseRateBps:        530.0,
       marginSpreadBps:    175.0,
@@ -99,9 +99,9 @@ const state = {
   interestReceipts: [],
   feeContracts: [
     {
-      trancheId:        'FEE-JPMC-Q3-2026',
+      trancheId:        'FEE-BA-Q3-2026',
       lenderKey:        'bankA',
-      lender:           'JPMorgan Chase',
+      lender:           'Bank A',
       commitmentAmount: 60_000_000,
       drawnAmount:      12_000_000,
       undrawnAmount:    48_000_000,
@@ -112,9 +112,9 @@ const state = {
       isSettled:        false,
     },
     {
-      trancheId:        'FEE-DB-Q3-2026',
+      trancheId:        'FEE-BB-Q3-2026',
       lenderKey:        'bankB',
-      lender:           'Deutsche Bank',
+      lender:           'Bank B',
       commitmentAmount: 40_000_000,
       drawnAmount:       8_000_000,
       undrawnAmount:    32_000_000,
@@ -152,8 +152,8 @@ const state = {
       rationale:           'Borrower requests $50M credit expansion for European renewable infrastructure project.',
       proposalDate:        '2026-08-25',
       expiryDate:          '2026-09-30',
-      lenders:             ['JPMorgan Chase', 'Deutsche Bank'],
-      acceptedBy:          ['JPMorgan Chase'],
+      lenders:             ['Bank A', 'Bank B'],
+      acceptedBy:          ['Bank A'],
       rejectedBy:          [],
       isExecuted:          false,
       requiresUnanimous:   true,
@@ -166,7 +166,7 @@ const state = {
       amount:      20_000_000,
       executed:    true,
       timestamp:  '2026-08-28T09:15:00Z',
-      controller:  'Amazon Capital',
+      controller:  'Borrower Corp',
     },
   ],
   receipts: [],
@@ -175,60 +175,60 @@ const state = {
       type:        'FacilityCreated',
       color:       '#0052cc',
       title:       'MasterFacility Created',
-      detail:      'FAC-2026-USD-100M · $100M USD · Amazon Capital + Goldman Sachs',
+      detail:      'FAC-2026-USD-100M · $100M USD · Borrower Corp + Agent Bank',
       timestamp:   '2026-08-28T08:00:00Z',
       txHash:      '0x8e92f1b4a6d8c03e5b7a19f2e4c8d0a31b6f8a29e4d1c5a7b9e0f2c4a6d8e0b1',
       contractId:  '#12204a9d7e31c82b9a0f44e19d7b51c890123456789abcdef0123456789abcde:0',
       template:    'CantonSyndex.Core:MasterFacility',
       offset:      '0000000000000001a4',
       signatories: [
-        { party: 'Goldman Sachs', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
-        { party: 'Amazon Capital', role: 'Borrower', key: 'ed25519:a71c..33d1', status: 'VERIFIED' },
+        { party: 'Agent Bank', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
+        { party: 'Borrower Corp', role: 'Borrower', key: 'ed25519:a71c..33d1', status: 'VERIFIED' },
       ],
     },
     {
       type:        'TrancheSyndicated',
       color:       '#0284c7',
-      title:       'Tranche Syndicated → JPMorgan Chase',
-      detail:      '$60,000,000 @ 150 bps · TRANCHE-JPMC-001',
+      title:       'Tranche Syndicated → Bank A',
+      detail:      '$60,000,000 @ 150 bps · TRANCHE-BA-001',
       timestamp:   '2026-08-28T08:30:00Z',
       txHash:      '0x3d7b4c9e12a8f0516b23d94e7a81c0f25b3e6d8a19c4e7b02f5a8d1c3e6b9a24',
       contractId:  '#12207b1e4c9a8d2f053e6b1a9c4e7b02f5a8d1c3e6b9a24f0516b23d94e7a81c:0',
       template:    'CantonSyndex.Core:TrancheParticipation',
       offset:      '0000000000000001b2',
       signatories: [
-        { party: 'Goldman Sachs', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
-        { party: 'JPMorgan Chase', role: 'Senior Lender US', key: 'ed25519:c99b..551a', status: 'VERIFIED' },
+        { party: 'Agent Bank', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
+        { party: 'Bank A', role: 'Senior Lender US', key: 'ed25519:c99b..551a', status: 'VERIFIED' },
       ],
     },
     {
       type:        'TrancheSyndicated',
       color:       '#0284c7',
-      title:       'Tranche Syndicated → Deutsche Bank',
-      detail:      '$40,000,000 @ 175 bps · TRANCHE-DB-001',
+      title:       'Tranche Syndicated → Bank B',
+      detail:      '$40,000,000 @ 175 bps · TRANCHE-BB-001',
       timestamp:   '2026-08-28T08:35:00Z',
       txHash:      '0x5a1c9e8b23f4d07e6b1a9c4e7b02f5a8d1c3e6b9a24f0516b23d94e7a81c0f25',
       contractId:  '#12209d4e7a81c0f25b3e6d8a19c4e7b02f5a8d1c3e6b9a24f0516b23d94e7a81:0',
       template:    'CantonSyndex.Core:TrancheParticipation',
       offset:      '0000000000000001c8',
       signatories: [
-        { party: 'Goldman Sachs', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
-        { party: 'Deutsche Bank', role: 'Senior Lender EU', key: 'ed25519:b21f..88e4', status: 'VERIFIED' },
+        { party: 'Agent Bank', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
+        { party: 'Bank B', role: 'Senior Lender EU', key: 'ed25519:b21f..88e4', status: 'VERIFIED' },
       ],
     },
     {
       type:        'InterestAccrualInitiated',
       color:       '#0052cc',
       title:       'Bilateral Interest Accrual Initialized',
-      detail:      'JPMorgan Chase ($12M @ 6.80%) & Deutsche Bank ($8M @ 7.05%)',
+      detail:      'Bank A ($12M @ 6.80%) & Bank B ($8M @ 7.05%)',
       timestamp:   '2026-08-28T08:40:00Z',
       txHash:      '0x1f8e2a4c6b8d0e3a5c7b9e1f3a5d7c9e1b3f5a7d9c1e3b5a7d9c1e3b5a7d9c1e',
       contractId:  '#1220a5d7c9e1b3f5a7d9c1e3b5a7d9c1e3b5a7d9c1e3b5a7d9c1e3b5a7d9c1e3:0',
       template:    'CantonSyndex.Interest:InterestAccrual',
       offset:      '0000000000000001d4',
       signatories: [
-        { party: 'Goldman Sachs', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
-        { party: 'JPMorgan Chase', role: 'Senior Lender US', key: 'ed25519:c99b..551a', status: 'VERIFIED' },
+        { party: 'Agent Bank', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
+        { party: 'Bank A', role: 'Senior Lender US', key: 'ed25519:c99b..551a', status: 'VERIFIED' },
       ],
     },
     {
@@ -242,23 +242,23 @@ const state = {
       template:    'CantonSyndex.Covenants:FacilityCovenants',
       offset:      '0000000000000001e0',
       signatories: [
-        { party: 'Goldman Sachs', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
-        { party: 'Federal Reserve', role: 'Observer', key: 'ed25519:f910..00a1', status: 'VERIFIED' },
+        { party: 'Agent Bank', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
+        { party: 'Central Bank', role: 'Observer', key: 'ed25519:f910..00a1', status: 'VERIFIED' },
       ],
     },
     {
       type:        'DrawdownExecuted',
       color:       '#059669',
       title:       'Drawdown Distributed Pro-Rata',
-      detail:      'JPMorgan Chase: $12M (60%) · Deutsche Bank: $8M (40%)',
+      detail:      'Bank A: $12M (60%) · Bank B: $8M (40%)',
       timestamp:   '2026-08-28T09:15:00Z',
       txHash:      '0x4b6e8a0c2e4f6a8b0c2e4f6a8b0c2e4f6a8b0c2e4f6a8b0c2e4f6a8b0c2e4f6a',
       contractId:  '#1220c2e4f6a8b0c2e4f6a8b0c2e4f6a8b0c2e4f6a8b0c2e4f6a8b0c2e4f6a8b0:0',
       template:    'CantonSyndex.Core:DrawdownExecution',
       offset:      '0000000000000001f6',
       signatories: [
-        { party: 'Amazon Capital', role: 'Borrower', key: 'ed25519:a71c..33d1', status: 'VERIFIED' },
-        { party: 'Goldman Sachs', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
+        { party: 'Borrower Corp', role: 'Borrower', key: 'ed25519:a71c..33d1', status: 'VERIFIED' },
+        { party: 'Agent Bank', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
       ],
     },
   ],
@@ -342,8 +342,8 @@ const logAudit = (type, title, detail, color = '#0052cc', meta = {}) => {
   const mockOffset = Math.floor(Math.random()*900000 + 100000).toString(16).padStart(18, '0');
 
   const signatories = meta.signatories || [
-    { party: 'Goldman Sachs', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
-    { party: PARTY_DISPLAY_NAMES[activeParty]?.name || 'Amazon Capital', role: PARTY_DISPLAY_NAMES[activeParty]?.role || 'Borrower', key: 'ed25519:' + randomHex(2) + '..' + randomHex(2), status: 'VERIFIED' },
+    { party: 'Agent Bank', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
+    { party: PARTY_DISPLAY_NAMES[activeParty]?.name || 'Borrower Corp', role: PARTY_DISPLAY_NAMES[activeParty]?.role || 'Borrower', key: 'ed25519:' + randomHex(2) + '..' + randomHex(2), status: 'VERIFIED' },
   ];
 
   state.auditLog.unshift({
@@ -497,11 +497,11 @@ const cantonApi = {
 // =============================================================================
 
 const PARTY_DISPLAY_NAMES = {
-  agent:     { name: 'Goldman Sachs',  role: 'Lead Arranger', avatar: 'GS' },
-  borrower:  { name: 'Amazon Capital', role: 'Borrower',      avatar: 'AC' },
-  bankA:     { name: 'JPMorgan Chase', role: 'Senior Lender', avatar: 'JPM' },
-  bankB:     { name: 'Deutsche Bank',  role: 'Senior Lender', avatar: 'DB' },
-  regulator: { name: 'Federal Reserve',role: 'Regulator',     avatar: 'FED' },
+  agent:     { name: 'Agent Bank',     role: 'Lead Arranger', avatar: 'AG' },
+  borrower:  { name: 'Borrower Corp',  role: 'Borrower',      avatar: 'BC' },
+  bankA:     { name: 'Bank A',         role: 'Senior Lender', avatar: 'BA' },
+  bankB:     { name: 'Bank B',         role: 'Senior Lender', avatar: 'BB' },
+  regulator: { name: 'Central Bank',      role: 'Regulator',     avatar: 'CB' },
 };
 
 const auth = {
@@ -1258,8 +1258,8 @@ window.viewEventProof = (index) => {
     domain:      item.domain || 'canton-sync-domain-main::1220af81c9e37b51c8901234',
     timestamp:   item.timestamp,
     signatories: item.signatories || [
-      { party: 'Goldman Sachs', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
-      { party: 'Amazon Capital', role: 'Borrower', key: 'ed25519:a71c..33d1', status: 'VERIFIED' },
+      { party: 'Agent Bank', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
+      { party: 'Borrower Corp', role: 'Borrower', key: 'ed25519:a71c..33d1', status: 'VERIFIED' },
     ],
   };
   window.showProofModal(proof);
@@ -1276,8 +1276,8 @@ window.viewContractProof = (type, id) => {
     domain:      'canton-sync-domain-main::1220af81c9e37b51c8901234',
     timestamp:   new Date().toISOString(),
     signatories: [
-      { party: 'Goldman Sachs', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
-      { party: 'JPMorgan Chase', role: 'Senior Lender US', key: 'ed25519:c99b..551a', status: 'VERIFIED' },
+      { party: 'Agent Bank', role: 'Lead Arranger', key: 'ed25519:e4a1..9f82', status: 'VERIFIED' },
+      { party: 'Bank A', role: 'Senior Lender US', key: 'ed25519:c99b..551a', status: 'VERIFIED' },
     ],
   };
   window.showProofModal(proof);
@@ -1334,7 +1334,7 @@ const renderAll = () => {
 
 // Cast amendment vote (global for onclick)
 window.castVote = (proposalId, accept) => {
-  const partyName = activeParty === 'bankA' ? 'JPMorgan Chase' : activeParty === 'bankB' ? 'Deutsche Bank' : null;
+  const partyName = activeParty === 'bankA' ? 'Bank A' : activeParty === 'bankB' ? 'Bank B' : null;
   if (!partyName) {
     toast('Only participating syndicate lenders can cast votes.', 'error');
     return;
@@ -1420,7 +1420,7 @@ const setupForms = () => {
       }
 
       state.facility.drawnAmount += amount;
-      // Pro-rata distribution: JPMorgan Chase 60%, Deutsche Bank 40%
+      // Pro-rata distribution: Bank A 60%, Bank B 40%
       const alphaDraw = amount * 0.6;
       const betaDraw  = amount * 0.4;
       state.tranches[0].drawnAmount += alphaDraw;
@@ -1440,14 +1440,14 @@ const setupForms = () => {
         amount,
         executed: true,
         timestamp: new Date().toISOString(),
-        controller: 'Amazon Capital',
+        controller: 'Borrower Corp',
       });
 
       toast(`Drawdown ${drawId} for ${usd(amount)} executed!`, 'success');
       logAudit(
         'DrawdownExecuted',
         `Drawdown ${drawId} Distributed`,
-        `JPMorgan Chase: +${usd(alphaDraw)} (60%) · Deutsche Bank: +${usd(betaDraw)} (40%)`,
+        `Bank A: +${usd(alphaDraw)} (60%) · Bank B: +${usd(betaDraw)} (40%)`,
         '#10b981'
       );
       renderAll();
@@ -1684,7 +1684,7 @@ const setupForms = () => {
         rationale,
         proposalDate: new Date().toISOString().split('T')[0],
         expiryDate: expiry,
-        lenders: ['JPMorgan Chase', 'Deutsche Bank'],
+        lenders: ['Bank A', 'Bank B'],
         acceptedBy: [],
         rejectedBy: [],
         isExecuted: false,

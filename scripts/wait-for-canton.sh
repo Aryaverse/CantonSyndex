@@ -42,9 +42,9 @@ check_http() {
 
 NODES=(
   "Synchronizer (Admin)|localhost|9019|http://localhost:9019/health"
-  "Goldman Sachs Node (Admin)|localhost|10012|http://localhost:10012/health"
-  "JPMorgan Chase Node (Admin)|localhost|10022|http://localhost:10022/health"
-  "Deutsche Bank Node (Admin)|localhost|10032|http://localhost:10032/health"
+  "Agent Bank Node (Admin)|localhost|10012|http://localhost:10012/health"
+  "Bank A Node (Admin)|localhost|10022|http://localhost:10022/health"
+  "Bank B Node (Admin)|localhost|10032|http://localhost:10032/health"
 )
 
 all_healthy=false

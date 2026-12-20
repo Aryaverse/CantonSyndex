@@ -27,14 +27,14 @@ The **CantonSyndex** enterprise dashboard is deployed and globally accessible on
 ### 1. Authenticating as an Institutional Participant
 1. Navigate to **[https://cantonsyndex.vercel.app](https://cantonsyndex.vercel.app)**.
 2. In the **Select Participant Institution** modal, choose your operational role:
-   - **`Goldman Sachs (Lead Arranger / Facility Agent)`** — Coordinates drawdowns, waivers, and amendment execution.
-   - **`Amazon Capital (Obligor / Borrower)`** — Requests drawdowns, submits quarterly certificates, proposes amendments.
-   - **`JPMorgan Chase (Senior Lender US)`** — Senior Tranche A lender ($60M commitment @ SOFR + 150 bps).
-   - **`Deutsche Bank (Senior Lender EU)`** — Senior Tranche B lender ($40M commitment @ EURIBOR + 175 bps).
-   - **`Federal Reserve (Auditor / Observer)`** — Real-time supervisory observer and regulatory auditor.
+   - **`Agent Bank (Lead Arranger / Facility Agent)`** — Coordinates drawdowns, waivers, and amendment execution.
+   - **`Borrower Corp (Obligor / Borrower)`** — Requests drawdowns, submits quarterly certificates, proposes amendments.
+   - **`Bank A (Senior Lender US)`** — Senior Tranche A lender ($60M commitment @ SOFR + 150 bps).
+   - **`Bank B (Senior Lender EU)`** — Senior Tranche B lender ($40M commitment @ EURIBOR + 175 bps).
+   - **`Central Bank (Auditor / Observer)`** — Real-time supervisory observer and regulatory auditor.
 3. Select your network mode (**Interactive Sandbox** for instant simulation, or **Canton LocalNet** when connecting to live nodes).
 4. Click **Authenticate & Enter Dashboard**.
-5. Your active session is shown in the top-right header with your institution's badge (`GS`, `AC`, `JPM`, `DB`, `FED`).
+5. Your active session is shown in the top-right header with your institution's badge (`AG`, `BC`, `BA`, `BB`, `CB`).
 
 ---
 
@@ -53,12 +53,12 @@ The **CantonSyndex** enterprise dashboard is deployed and globally accessible on
 
 #### 🏦 2. Tranches Tab (Sub-Transaction Privacy)
 - Displays syndicated tranche allocations, commitments, drawn amounts, and margin spreads.
-- **Privacy Guarantee:** When logged in as **JPMorgan Chase**, you see only your $60M Tranche A. When logged in as **Deutsche Bank**, you see only your $40M Tranche B.
+- **Privacy Guarantee:** When logged in as **Bank A**, you see only your $60M Tranche A. When logged in as **Bank B**, you see only your $40M Tranche B.
 - Click **`🛡️ Proof`** next to any tranche to view the on-chain contract record.
 
 #### 💸 3. Drawdown Tab (Pro-Rata Disbursements)
 - Form to request new credit facility drawdowns with notice reference numbers.
-- **Automated Pro-Rata Distribution:** Drawdown amounts are mathematically split according to lender commitment weightings (e.g., 60% JPMorgan Chase / 40% Deutsche Bank).
+- **Automated Pro-Rata Distribution:** Drawdown amounts are mathematically split according to lender commitment weightings (e.g., 60% Bank A / 40% Bank B).
 - Live execution event stream with individual on-chain proof buttons.
 
 #### 📈 4. Interest Accrual Tab
@@ -82,8 +82,8 @@ The **CantonSyndex** enterprise dashboard is deployed and globally accessible on
 #### 🗳️ 7. Facility Amendments Tab
 - Decentralized governance for syndicate modifications (e.g., credit expansion or maturity extension).
 - Multi-party voting protocol:
-  - **Lenders (JPM, DB):** Cast **Accept** or **Reject** votes.
-  - **Agent (GS):** Executes amendment once the voting threshold (Unanimous or Majority) is satisfied.
+  - **Lenders (BA, BB):** Cast **Accept** or **Reject** votes.
+  - **Agent (AG):** Executes amendment once the voting threshold (Unanimous or Majority) is satisfied.
 - Executed amendments update the Master Facility limit on-chain.
 
 #### 💳 8. Settlement & Receipts Tab
@@ -106,7 +106,7 @@ Every transaction in CantonSyndex is backed by cryptographic primitives that can
    - **Canton Contract ID (`ContractId<T>`):** Canton multi-hash standard (`#12204a9d7e31...:0`).
    - **DAML Template Type & Ledger Offset:** Monotonic ledger sequencing and template identifier.
    - **Sequencer Synchronizer Domain:** BFT consensus finalized domain reference.
-   - **Authorizing Signatures (Ed25519):** Public key fingerprints and digital signature verifications from Goldman Sachs, Amazon Capital, etc.
+   - **Authorizing Signatures (Ed25519):** Public key fingerprints and digital signature verifications from Agent Bank, Borrower Corp, etc.
    - **Sub-Transaction Privacy & Blinding Factor:** Demonstrates how non-stakeholders cannot decrypt private view trees.
 3. Click **Recalculate & Verify Hash**:
    - The browser computes a live SHA-256 digest using the **Web Crypto API** to verify integrity with **0 discrepancies**.
@@ -126,7 +126,7 @@ Every transaction in CantonSyndex is backed by cryptographic primitives that can
                   │                       │                       │
         ┌─────────▼───────────┐ ┌─────────▼───────────┐ ┌─────────▼───────────┐
         │  Participant Node   │ │  Participant Node   │ │  Participant Node   │
-        │    Goldman Sachs    │ │   JPMorgan Chase    │ │    Deutsche Bank    │
+        │     Agent Bank      │ │       Bank A        │ │       Bank B        │
         │       (Agent)       │ │     (Lender A)      │ │     (Lender B)      │
         ├─────────────────────┤ ├─────────────────────┤ ├─────────────────────┤
         │ • MasterFacility    │ │ • TranchePart (US)  │ │ • TranchePart (EU)  │

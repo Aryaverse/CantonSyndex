@@ -38,15 +38,15 @@
 
 ## 2. Institutional Actor Matrix & Privacy Model
 
-The application models a **$100,000,000 USD** Syndicated Revolving Credit Facility among 5 real-world financial entities:
+The application models a **$100,000,000 USD** Syndicated Revolving Credit Facility among 5 fictional financial entities:
 
 | Institution | Role | Badge | Tranche Allocation | Margin Spread | Permissions & Actions |
 |---|---|:---:|:---:|:---:|---|
-| **Goldman Sachs** | Lead Arranger / Facility Agent | `GS` | Arranger / Agent | N/A | Coordinate disbursements, execute amendments, grant covenant waivers, trigger facility deactivation |
-| **Amazon Capital** | Obligor / Syndicate Borrower | `AC` | Obligor ($100M Limit) | N/A | Request drawdowns, settle repayments, submit quarterly compliance certificates, propose facility amendments |
-| **JPMorgan Chase** | Senior Tranche A Lender (US) | `JPM` | $60,000,000 USD (60%) | SOFR + 150 bps (1.50%) | Inspect Tranche A, collect interest/fees, vote on amendment proposals |
-| **Deutsche Bank** | Senior Tranche B Lender (EU) | `DB` | $40,000,000 USD (40%) | EURIBOR + 175 bps (1.75%) | Inspect Tranche B, collect interest/fees, vote on amendment proposals |
-| **Federal Reserve** | Regulatory Observer / Auditor | `FED` | Observer | N/A | Supervise immutable regulatory audit stream and monitor covenant compliance |
+| **Agent Bank** | Lead Arranger / Facility Agent | `AG` | Arranger / Agent | N/A | Coordinate disbursements, execute amendments, grant covenant waivers, trigger facility deactivation |
+| **Borrower Corp** | Obligor / Syndicate Borrower | `BC` | Obligor ($100M Limit) | N/A | Request drawdowns, settle repayments, submit quarterly compliance certificates, propose facility amendments |
+| **Bank A** | Senior Tranche A Lender (US) | `BA` | $60,000,000 USD (60%) | SOFR + 150 bps (1.50%) | Inspect Tranche A, collect interest/fees, vote on amendment proposals |
+| **Bank B** | Senior Tranche B Lender (EU) | `BB` | $40,000,000 USD (40%) | EURIBOR + 175 bps (1.75%) | Inspect Tranche B, collect interest/fees, vote on amendment proposals |
+| **Central Bank** | Regulatory Observer / Auditor | `CB` | Observer | N/A | Supervise immutable regulatory audit stream and monitor covenant compliance |
 
 ---
 
@@ -61,16 +61,16 @@ The application models a **$100,000,000 USD** Syndicated Revolving Credit Facili
 1. Open **[https://cantonsyndex.vercel.app](https://cantonsyndex.vercel.app)** in your browser.
 2. The **Select Participant Institution** overlay will appear.
 3. Observe the dropdown options:
-   - `Goldman Sachs (Lead Arranger / Facility Agent)` *(Selected by default)*
-   - `Amazon Capital (Obligor / Borrower)`
-   - `JPMorgan Chase (Senior Lender US)`
-   - `Deutsche Bank (Senior Lender EU)`
-   - `Federal Reserve (Auditor / Observer)`
+   - `Agent Bank (Lead Arranger / Facility Agent)` *(Selected by default)*
+   - `Borrower Corp (Obligor / Borrower)`
+   - `Bank A (Senior Lender US)`
+   - `Bank B (Senior Lender EU)`
+   - `Central Bank (Auditor / Observer)`
 4. Leave the token as `local-dev-jwt` and Network Mode as `Interactive Sandbox`.
 5. Click **Authenticate & Enter Dashboard**.
 6. **Expected Results:**
    - The login modal smoothly transitions away.
-   - The top navigation bar displays the active institution badge **`GS`** and name **`Goldman Sachs (Lead Arranger / Agent)`**.
+   - The top navigation bar displays the active institution badge **`AG`** and name **`Agent Bank (Lead Arranger / Agent)`**.
    - The **Overview** tab is displayed by default.
    - The network status pill indicates **`⚡ Interactive Sandbox`**.
 
@@ -80,20 +80,20 @@ The application models a **$100,000,000 USD** Syndicated Revolving Credit Facili
 
 **Objective:** Verify that aggregate facility headroom is accurately tracked while individual lender margins remain confidential.
 
-1. While logged in as **Goldman Sachs (`GS`)**, inspect the **Overview** tab:
+1. While logged in as **Agent Bank (`AG`)**, inspect the **Overview** tab:
    - **Total Facility Limit:** `$100,000,000 USD`
    - **Drawn Principal:** `$20,000,000 USD` (20% Utilization)
    - **Available Headroom:** `$80,000,000 USD`
 2. Inspect the **Privacy Topology Grid**:
-   - Verify that Goldman Sachs and Amazon Capital maintain full visibility over the facility envelope.
-   - Verify that JPMorgan Chase and Deutsche Bank maintain isolated bilateral visibility.
+   - Verify that Agent Bank and Borrower Corp maintain full visibility over the facility envelope.
+   - Verify that Bank A and Bank B maintain isolated bilateral visibility.
 3. Navigate to the **Tranches** tab:
-   - Notice that as Facility Agent, Goldman Sachs sees both **JPMorgan Chase ($60M @ 150 bps)** and **Deutsche Bank ($40M @ 175 bps)**.
-4. Now, switch perspective to **`JPMorgan Chase`** using the party dropdown in the top header:
+   - Notice that as Facility Agent, Agent Bank sees both **Bank A ($60M @ 150 bps)** and **Bank B ($40M @ 175 bps)**.
+4. Now, switch perspective to **`Bank A`** using the party dropdown in the top header:
    - Navigate to the **Tranches** tab.
-   - Notice that JPMorgan Chase only views its own Tranche A ($60M commitment).
-5. Switch perspective to **`Deutsche Bank`**:
-   - Notice that Deutsche Bank only views its own Tranche B ($40M commitment).
+   - Notice that Bank A only views its own Tranche A ($60M commitment).
+5. Switch perspective to **`Bank B`**:
+   - Notice that Bank B only views its own Tranche B ($40M commitment).
 
 ---
 
@@ -101,7 +101,7 @@ The application models a **$100,000,000 USD** Syndicated Revolving Credit Facili
 
 **Objective:** Test borrower drawdown requests and verify automated mathematical pro-rata allocation across syndicate lenders.
 
-1. Switch active perspective to **`Amazon Capital`** (`AC`) or **`Goldman Sachs`** (`GS`).
+1. Switch active perspective to **`Borrower Corp`** (`BC`) or **`Agent Bank`** (`AG`).
 2. Click the **Drawdown** tab in the top navigation.
 3. In the **Execute Syndicate Drawdown** form, fill in:
    - **Drawdown Amount (USD):** `10000000` ($10,000,000 USD)
@@ -112,8 +112,8 @@ The application models a **$100,000,000 USD** Syndicated Revolving Credit Facili
    - A green success toast notification appears: `Drawdown DRAW-2026-002 executed successfully!`.
    - The **Total Facility Drawn** increases from `$20,000,000` to `$30,000,000` (Utilization increases to 30%).
    - **Pro-Rata Allocation Verified:**
-     - **JPMorgan Chase (60%):** Drawn amount increases from `$12,000,000` to `$18,000,000` (+$6,000,000).
-     - **Deutsche Bank (40%):** Drawn amount increases from `$8,000,000` to `$12,000,000` (+$4,000,000).
+     - **Bank A (60%):** Drawn amount increases from `$12,000,000` to `$18,000,000` (+$6,000,000).
+     - **Bank B (40%):** Drawn amount increases from `$8,000,000` to `$12,000,000` (+$4,000,000).
    - A new event card for `DRAW-2026-002 · $10,000,000 USD` appears in the **Recent Drawdown Events** list with a `[ 🛡️ Proof ]` button.
 
 ---
@@ -124,10 +124,10 @@ The application models a **$100,000,000 USD** Syndicated Revolving Credit Facili
 
 1. Navigate to the **Interest** tab.
 2. Review the active bilateral interest accrual cards:
-   - **JPMorgan Chase Tranche A:** SOFR (5.30%) + 150 bps = **6.80% p.a.** on drawn balance.
-   - **Deutsche Bank Tranche B:** SOFR (5.30%) + 175 bps = **7.05% p.a.** on drawn balance.
+   - **Bank A Tranche A:** SOFR (5.30%) + 150 bps = **6.80% p.a.** on drawn balance.
+   - **Bank B Tranche B:** SOFR (5.30%) + 175 bps = **7.05% p.a.** on drawn balance.
 3. In the **Trigger Interest Accrual Cycle** form:
-   - **Select Tranche:** `JPMorgan Chase — Tranche A ($60M @ 150 bps)`
+   - **Select Tranche:** `Bank A — Tranche A ($60M @ 150 bps)`
    - **Calculation Date:** Today's date
    - **Day-Count Convention:** Select `Actual/365 Fixed`, `Actual/360`, or `30/360`.
 4. Click **Trigger Daily Accrual**.
@@ -144,10 +144,10 @@ The application models a **$100,000,000 USD** Syndicated Revolving Credit Facili
 
 1. Navigate to the **Commitment Fees** tab.
 2. Review the undrawn liquidity metrics:
-   - **JPMorgan Chase Undrawn:** `$42,000,000 USD` ($60M - $18M drawn) @ 25 bps.
-   - **Deutsche Bank Undrawn:** `$28,000,000 USD` ($40M - $12M drawn) @ 30 bps.
+   - **Bank A Undrawn:** `$42,000,000 USD` ($60M - $18M drawn) @ 25 bps.
+   - **Bank B Undrawn:** `$28,000,000 USD` ($40M - $12M drawn) @ 30 bps.
 3. In the **Accrue & Invoice Commitment Fee** form:
-   - **Select Lender:** `JPMorgan Chase`
+   - **Select Lender:** `Bank A`
    - **Billing Period Days:** `90` (Quarterly)
 4. Click **Accrue Commitment Fee**.
 5. **Expected Results:**
@@ -206,15 +206,15 @@ The application models a **$100,000,000 USD** Syndicated Revolving Credit Facili
 1. Navigate to the **Amendments** tab.
 2. Review pending proposal `AMEND-2026-001` (Expansion to $150,000,000 USD).
 3. Observe the vote tally:
-   - **JPMorgan Chase:** `Yes` (Accepted)
-   - **Deutsche Bank:** `Pending`
+   - **Bank A:** `Yes` (Accepted)
+   - **Bank B:** `Pending`
    - Overall Status: `Voting In Progress` (Consent threshold not yet met).
-4. Switch perspective to **`Deutsche Bank`** (`DB`) using the header dropdown.
+4. Switch perspective to **`Bank B`** (`BB`) using the header dropdown.
 5. On the proposal card, click **Accept Proposal**.
 6. **Expected Results:**
-   - Deutsche Bank's vote updates to `Deutsche Bank (Yes)`.
+   - Bank B's vote updates to `Bank B (Yes)`.
    - Proposal badge updates to green **`Consent Reached`**.
-7. Switch perspective back to **`Goldman Sachs`** (`GS`):
+7. Switch perspective back to **`Agent Bank`** (`AG`):
    - The **Execute Amendment (Unanimous)** button is now enabled.
 8. Click **Execute Amendment**.
 9. **Expected Results:**
@@ -227,10 +227,10 @@ The application models a **$100,000,000 USD** Syndicated Revolving Credit Facili
 
 **Objective:** Settle principal and interest payments and verify headroom restoration.
 
-1. Switch perspective to **`Amazon Capital`** (`AC`) or **`Goldman Sachs`** (`GS`).
+1. Switch perspective to **`Borrower Corp`** (`BC`) or **`Agent Bank`** (`AG`).
 2. Navigate to the **Settlement** tab.
 3. In the **Settle Facility Repayment** form:
-   - **Select Tranche:** `JPMorgan Chase — Tranche A`
+   - **Select Tranche:** `Bank A — Tranche A`
    - **Principal Repayment (USD):** `5000000` ($5,000,000 USD)
    - **Interest Payment (USD):** `250000` ($250,000 USD)
 4. Click **Execute Settlement & Clear Funds**.
@@ -251,7 +251,7 @@ The application models a **$100,000,000 USD** Syndicated Revolving Credit Facili
    - **Transaction Update ID (Tx Hash):** 64-character hex hash (e.g. `0x8e92f1b4...`)
    - **Contract ID (Canton Multi-Hash):** Formatted as `#12204a9d7e31...:0`
    - **Sequencer Domain:** `canton-sync-domain-main::1220af8...`
-   - **Signatures List:** Ed25519 signatures for Goldman Sachs and Amazon Capital with `✓ VERIFIED` badges.
+   - **Signatures List:** Ed25519 signatures for Agent Bank and Borrower Corp with `✓ VERIFIED` badges.
    - **Sub-Transaction Privacy & Blinding Factor:** Confirms privacy isolation for non-stakeholders.
 4. Click the **Recalculate & Verify Hash** button.
 5. **Expected Results:**
@@ -268,11 +268,11 @@ The application models a **$100,000,000 USD** Syndicated Revolving Credit Facili
 
 Use this checklist during institutional acceptance testing:
 
-- [ ] **Authentication:** Login modal renders cleanly with 5 real institutional roles.
-- [ ] **Header Badge:** Active party chip accurately displays institutional avatar (`GS`, `AC`, `JPM`, `DB`, `FED`).
+- [ ] **Authentication:** Login modal renders cleanly with 5 fictional institutional roles.
+- [ ] **Header Badge:** Active party chip accurately displays institutional avatar (`AG`, `BC`, `BA`, `BB`, `CB`).
 - [ ] **Overview Headroom:** Dynamic SVG arc gauge updates accurately upon drawdowns and repayments.
-- [ ] **Privacy Isolation:** Senior Lenders (JPM, DB) cannot view competing lender commitment cards.
-- [ ] **Pro-Rata Calculation:** Drawdowns distribute 60% to JPMorgan Chase and 40% to Deutsche Bank.
+- [ ] **Privacy Isolation:** Senior Lenders (BA, BB) cannot view competing lender commitment cards.
+- [ ] **Pro-Rata Calculation:** Drawdowns distribute 60% to Bank A and 40% to Bank B.
 - [ ] **Interest Engine:** Daily accrual functions across Actual/365, Actual/360, and 30/360 conventions.
 - [ ] **Commitment Fees:** Accrues fees on unused commitment headroom.
 - [ ] **Covenant Compliance:** Live ratio cards reflect passing vs breach states with colored alert badges.
@@ -287,8 +287,8 @@ Use this checklist during institutional acceptance testing:
 
 ## 5. Troubleshooting & FAQs
 
-### Q: Why do I see fewer tranches when logged in as JPMorgan Chase?
-**A:** This is intentional and represents Canton Network's **Sub-Transaction Privacy**. In a syndicated facility, competing lenders must not see each other's margin spreads or bilateral terms. Only the Borrower (Amazon Capital) and Facility Agent (Goldman Sachs) see all tranches.
+### Q: Why do I see fewer tranches when logged in as Bank A?
+**A:** This is intentional and represents Canton Network's **Sub-Transaction Privacy**. In a syndicated facility, competing lenders must not see each other's margin spreads or bilateral terms. Only the Borrower (Borrower Corp) and Facility Agent (Agent Bank) see all tranches.
 
 ### Q: Can I run this against a local Canton multi-node cluster?
 **A:** Yes! Run `make start` in your terminal to spin up the 4-node Canton Docker cluster, run `make deploy`, and switch the network mode on the dashboard to **Canton LocalNet (Live)**.
